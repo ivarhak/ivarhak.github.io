@@ -31,10 +31,11 @@
   window.theme = {
     get mode() { return mode; },
     daylight, resolve,
-    // One click: auto → the opposite of what auto shows → that same theme, fixed → auto.
+    // Every click flips what you see. When the flip lands on what daylight would show
+    // anyway, that's Auto again, so no click is ever a visible no-op.
     cycle() {
-      const now = daylight() ? 'light' : 'dark', other = now === 'light' ? 'dark' : 'light';
-      mode = mode === 'auto' ? other : mode === other ? now : 'auto';
+      const now = daylight() ? 'light' : 'dark', next = resolve() === 'light' ? 'dark' : 'light';
+      mode = next === now ? 'auto' : next;
       try { localStorage.setItem(KEY, mode); } catch (e) { /* still applied */ }
       apply();
       return mode;

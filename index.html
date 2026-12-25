@@ -88,7 +88,6 @@
 </script>
 <x-dc>
 <helmet>
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ivar Håkansson, mechanical &amp; aerospace engineer</title>
 <style>
   /* The handmade look: a meadow by day (Äng, light) and a spruce forest at dusk
@@ -125,8 +124,12 @@
   }
 
   html{ scroll-behavior:smooth; }
+  .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  .skip{ position:absolute; left:var(--pad); top:-80px; z-index:300; padding:10px 16px; background:var(--card); color:var(--ink);
+    border-radius:var(--wobbly-sm); box-shadow:0 2px 10px var(--shadow); }
+  .skip:focus{ top:10px; }
   body{ margin:0; background-color:var(--bg); background-image:var(--grain); color:var(--ink);
-    font:400 16px/1.6 var(--sans); font-variant-numeric:tabular-nums; }
+    font:400 16px/1.6 var(--sans); }
   a{ color:inherit; text-decoration:none; }
   :focus-visible{ outline:2px solid var(--leaf); outline-offset:3px; border-radius:4px; }
   img, video{ display:block; max-width:100%; }
@@ -135,13 +138,15 @@
   @keyframes fadeUp{ from{ opacity:0; transform:translateY(20px); } to{ opacity:1; transform:translateY(0); } }
   @keyframes sway{ 0%,100%{ rotate:0deg; } 30%{ rotate:-1.6deg; } 65%{ rotate:1.1deg; } }
 
-  /* Top line and navigation */
-  .topline{ position:fixed; top:0; left:0; right:0; z-index:110; display:flex; flex-wrap:wrap; justify-content:space-between;
+  /* Top line and navigation, one sticky header that takes its own room */
+  .site-head{ position:sticky; top:0; z-index:110; }
+  .topline{ display:flex; flex-wrap:wrap; justify-content:space-between;
     align-items:center; gap:6px 16px; padding:7px var(--pad); font-size:13.5px; color:var(--dim);
     background-color:var(--bg); background-image:var(--scribble), var(--grain); background-repeat:repeat-x, repeat; background-position:left bottom, 0 0; }
   .status{ display:flex; align-items:center; gap:8px; }
   .status .dot{ width:8px; height:8px; border-radius:60% 0 60% 0; background:var(--spring); }
   .toplinks{ display:flex; align-items:center; gap:18px; }
+  .toplinks a, .navlinks a{ white-space:nowrap; }
   .toplinks a:hover{ color:var(--accent-ink); }
   .theme-toggle{ display:inline-flex; align-items:center; gap:6px; padding:3px 8px; border:none; background:transparent; color:var(--dim);
     font:inherit; cursor:pointer; border-radius:var(--wobbly-sm); }
@@ -150,18 +155,20 @@
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%20viewBox='0 0 24 24' width='24' height='24'%3E%3Cpath d='M15.5 3.5c-4.5.6-7.6 4.6-7 9.1c.5 3.8 3.7 6.8 7.6 6.9c-1.4 1-3.1 1.5-4.9 1.4c-4.8-.3-8.4-4.5-8.1-9.3C3.4 6.9 7.5 3.3 12.3 3.4c1.1 0 2.2.1 3.2.1z' fill='%23E9E3D0' stroke='%23E9E3D0' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E"); }
   :root[data-theme="light"] .theme-icon{
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%20viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='%23B98E3E' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12.3' r='4.6' fill='%23E2C27A'/%3E%3Cpath d='M12 2.2v2.6M12.3 19.4v2.4M2.3 12.2h2.5M19.3 11.9h2.4M5 5.3l1.8 1.7M17.2 17.3l1.7 1.6M5.2 18.9l1.7-1.8M17.4 6.9l1.6-1.8'/%3E%3C/svg%3E"); }
-  .nav{ position:fixed; top:36px; left:0; right:0; z-index:100; display:flex; flex-wrap:wrap; gap:10px 24px;
+  .nav{ display:flex; flex-wrap:wrap; gap:10px 24px;
     justify-content:space-between; align-items:center; padding:16px var(--pad); transition:background .2s ease; }
   .nav.scrolled{ background:color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter:blur(8px);
     background-image:var(--scribble); background-repeat:repeat-x; background-position:left bottom; }
-  .brand{ font:600 22px/1 var(--serif); font-variation-settings:"SOFT" 100, "WONK" 1; display:flex; align-items:center; gap:10px; }
+  .brand{ color:inherit; font:600 22px/1 var(--serif); font-variation-settings:"SOFT" 100, "WONK" 1; display:flex; align-items:center; gap:10px; }
   .brand .leaf{ width:11px; height:11px; border-radius:60% 0 60% 0; background:var(--leaf); }
   .navlinks{ display:flex; flex-wrap:wrap; gap:6px 26px; font-size:15.5px; }
   .navlinks a{ color:var(--dim); }
+  .navlinks a[aria-current]{ color:var(--ink); }
   .navlinks a:hover{ color:var(--ink); text-decoration:underline wavy var(--leaf); text-decoration-thickness:1.5px; text-underline-offset:6px; }
 
   /* Hero */
-  .hero{ display:flex; flex-wrap:wrap-reverse; align-items:center; gap:56px; padding:150px var(--pad) 70px; }
+  .hero{ display:flex; flex-wrap:wrap-reverse; align-items:center; gap:56px; padding:56px var(--pad) 70px; }
+  .hero h1.note{ margin:0; }
   .hero-text{ flex:1 1 420px; min-width:min(100%,300px); }
   .hero .note{ opacity:0; animation:fadeUp .8s ease .1s both; }
   .note{ font:700 24px/1.1 var(--hand); color:var(--leaf); display:inline-block; transform:rotate(-3deg); }
@@ -185,7 +192,7 @@
   .photo::after{ bottom:-2%; right:-2%; transform:rotate(180deg); }
 
   /* Sections */
-  .section{ position:relative; padding:70px var(--pad); }
+  .section{ position:relative; padding:70px var(--pad); scroll-margin-top:calc(var(--head-h, 96px) + 4px); }
   .section + .section, .banner + .section, .section + .banner{ background-image:var(--scribble); background-repeat:repeat-x; background-position:left top; }
   .reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
   .stagger{ opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease, box-shadow .3s ease; }
@@ -263,39 +270,56 @@
   .contact-links{ margin-top:28px; display:flex; flex-wrap:wrap; gap:24px; font-size:16.5px; font-weight:500; }
   .contact-links a{ text-decoration:underline; text-decoration-color:var(--border); text-decoration-thickness:2px; text-underline-offset:6px; }
   .contact-links a:hover{ color:var(--accent-ink); text-decoration-color:var(--leaf); }
-  .footer{ margin-top:80px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:14px; color:var(--faint); }
+  .footer{ padding:0 var(--pad) 40px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:14px; color:var(--faint); }
 
-  @media (pointer:coarse){ .navlinks a, .toplinks a, .theme-toggle, .contact-links a, .more{ min-height:32px; display:inline-flex; align-items:center; } }
-  @media (max-width:640px){ .hero{ padding-top:170px; } .nav{ top:56px; } }
-  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } .reveal, .stagger, .hero .note, .hero-quote, .hero-intro, .actions{ opacity:1 !important; transform:none !important; } }
+  @media (pointer:coarse){ .navlinks a, .toplinks a, .theme-toggle, .contact-links a, .more{ min-height:40px; display:inline-flex; align-items:center; } }
+  /* Hover flourishes only where there's a pointer to hover with; on touch they stick after a tap. */
+  @media (hover:none){ .card:hover{ animation:none; box-shadow:0 1px 1px var(--shadow), 2px 7px 14px -6px var(--shadow); }
+    .navlinks a:hover{ text-decoration:none; } .button:hover{ transform:none; } }
+  @media (max-width:640px){
+    .toplinks a{ display:none; }  /* all three are in Contact; the header keeps to two short rows */
+    .topline{ padding-block:5px; font-size:13px; }
+    .nav{ padding:8px var(--pad) 10px; gap:6px 18px; }
+    .brand{ font-size:19px; }
+    .navlinks{ gap:2px 18px; font-size:14.5px; }
+    .hero{ padding-top:24px; gap:28px; }
+    .photo{ width:min(62vw,240px); margin-inline:auto; }
+    .banner img{ aspect-ratio:auto; }  /* the whole rocket, not a sliver of it */
+  }
+  @media (max-width:370px){ [data-theme-label]{ display:none; } }  /* the icon alone keeps the top line to one row */
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } *{ animation:none !important; transition:none !important; } .reveal, .stagger, .hero .note, .hero-quote, .hero-intro, .actions{ opacity:1 !important; transform:none !important; } }
 </style>
 </helmet>
 
-<div data-root="1" style="position:relative;min-height:100vh;overflow-x:hidden">
+<div data-root="1" style="position:relative;min-height:100vh;overflow-x:clip">
 
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head" data-head="1">
   <div class="topline">
     <div class="status"><div class="dot"></div>Starting college, up for project work</div>
     <div class="toplinks">
-      <a href="https://github.com/ivarhak" target="_blank" rel="noopener">GitHub ↗</a>
-      <a href="https://www.linkedin.com/in/ivar-h%C3%A5kansson-250341270" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a href="mailto:ivarhak08@gmail.com">Email ↗</a>
+      <a href="https://github.com/ivarhak" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://www.linkedin.com/in/ivar-h%C3%A5kansson-250341270" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a href="mailto:ivarhak08@gmail.com">Email <span aria-hidden="true">↗</span></a>
       <button type="button" class="theme-toggle" data-theme-toggle="1"><span class="theme-icon" aria-hidden="true"></span><span data-theme-label="1">Auto</span></button>
     </div>
   </div>
 
   <div data-nav="1" class="nav">
-    <div class="brand"><span class="leaf"></span>Ivar Håkansson</div>
-    <div class="navlinks">
+    <a href="#" class="brand"><span class="leaf"></span>Ivar Håkansson</a>
+    <nav class="navlinks" aria-label="Sections">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#work">Projects</a>
       <a href="#contact">Contact</a>
-    </div>
+    </nav>
   </div>
+  </header>
 
+  <main id="main" tabIndex="-1">
   <div class="hero">
     <div class="hero-text">
-      <div class="note">mechanical &amp; aerospace engineer</div>
+      <h1 class="note"><span class="sr-only">Ivar Håkansson, </span>mechanical &amp; aerospace engineer</h1>
       <div class="hero-quote">"The greatest scientists are artists as well." <span class="attrib">Einstein</span></div>
       <div class="hero-intro">
         Hi, I'm Ivar, welcome to my portfolio! Here you'll find details on past work and a few of the projects I'm most proud of. Swedish by birth but raised in Cupertino, California, the heart of Silicon Valley. More than anything, growing up there taught me the power of learning hands-on and the strength of tackling challenges as a group, so if you have a project that needs another set of eyes, let me know, I'd love to get some work done!
@@ -311,9 +335,9 @@
     </div>
   </div>
 
-  <div id="about" data-sec-about="1" class="section">
+  <section id="about" data-sec-about="1" class="section" aria-labelledby="h-about">
     <div data-reveal="1" class="reveal about">
-      <div class="about-side"><h2 class="heading">About</h2></div>
+      <div class="about-side"><h2 class="heading" id="h-about">About</h2></div>
       <div class="about-main">
         <div class="about-quote">"Our greatest glory is not in never failing, but in rising every time we fail." <span class="attrib">Confucius</span></div>
         <p class="prose">Working in engineering has always been the dream because I love working at the cutting edge of technology. It's a love/hate feeling when you finish a long project just to find that the sensors in it are already a generation old by now. Plus it's always nice to be able to say “It's only rocket science” when people ask about your projects.</p>
@@ -342,16 +366,16 @@
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <div class="banner">
-    <img src="assets/web/photon-exploded.webp" width="2400" height="1268" loading="lazy" decoding="async" alt="Photon exploded assembly view">
+    <img src="assets/web/photon-exploded.webp" width="2400" height="1268" loading="lazy" decoding="async" alt="Photon, an exploded view of the senior-year TARC rocket, with the words Light the way">
     <div class="caption">Photon, exploded assembly view (senior year TARC rocket)</div>
   </div>
 
-  <div id="experience" data-sec-exp="1" class="section">
+  <section id="experience" data-sec-exp="1" class="section" aria-labelledby="h-experience">
     <div data-reveal="1" class="reveal">
-      <h2 class="heading">Experience</h2>
+      <h2 class="heading" id="h-experience">Experience</h2>
       <div class="timeline">
         <sc-for list="{{ timeline }}" as="item" hint-placeholder-count="4">
           <div data-stagger="1" class="stagger step">
@@ -362,7 +386,7 @@
                 <div class="org">{{ item.org }}</div>
               </div>
               <sc-if value="{{ item.logo }}" hint-placeholder-val="{{ false }}">
-                <img data-logo-src="{{ item.logo }}" alt="{{ item.org }}" height="{{ item.logoH }}" class="{{ item.logoClass }}" style="width:auto;display:block">
+                <img data-logo-src="{{ item.logo }}" alt="" height="{{ item.logoH }}" class="{{ item.logoClass }}" style="width:auto;display:block">
               </sc-if>
             </div>
             <div class="step-note">{{ item.note }}</div>
@@ -370,18 +394,18 @@
         </sc-for>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div id="work" data-sec-work="1" class="section">
+  <section id="work" data-sec-work="1" class="section" aria-labelledby="h-work">
     <div data-reveal="1" class="reveal">
-      <h2 class="heading">Selected work</h2>
+      <h2 class="heading" id="h-work">Selected work</h2>
       <div class="cards">
         <div data-stagger="1" class="stagger card">
           <span class="tag sim">Simulation</span>
           <video data-autoplay-video="1" class="media" aria-label="Simulated airflow and wake behind a profile in the 2D wind tunnel" src="assets/web/wind-tunnel-clip.mp4" poster="assets/web/wind-tunnel-frame.webp" loop="1" muted="1" defaultMuted="1" playsInline="1" preload="none"></video>
           <h3>Local Run 2D Wind Tunnel Simulator</h3>
           <p>Built after finding available fluid-sim tools either paywalled or overkill. A from-scratch 2D flow solver visualizing wake separation and airflow over arbitrary profiles at low Reynolds number flow.</p>
-          <a href="https://github.com/ivarhak/simple2Dwindtunnel" target="_blank" rel="noopener" class="more">View on GitHub ↗</a>
+          <a href="https://github.com/ivarhak/simple2Dwindtunnel" target="_blank" rel="noopener" class="more">View on GitHub <span aria-hidden="true">↗</span><span class="sr-only">: Local Run 2D Wind Tunnel Simulator, opens in a new tab</span></a>
         </div>
         <div data-stagger="1" class="stagger card">
           <span class="tag rocket">Rocketry</span>
@@ -391,17 +415,17 @@
         </div>
         <div data-stagger="1" class="stagger card">
           <span class="tag soft">Software</span>
-          <img class="media" src="assets/web/proj-plugin.webp" width="960" height="600" loading="lazy" decoding="async" alt="OpenRocket Airbrake Simulation Plugin">
+          <img class="media" src="assets/web/proj-plugin.webp" width="960" height="600" loading="lazy" decoding="async" alt="Altitude-over-time plot from the airbrake plugin beside its settings panel">
           <h3>OpenRocket Airbrake Simulation Plugin</h3>
           <p>OpenRocket plugin modeling deployable airbrakes for closed-loop apogee control on TARC competition rockets.</p>
-          <a href="https://github.com/ivarhak/openrocket-airbrake" target="_blank" rel="noopener" class="more">View on GitHub ↗</a>
+          <a href="https://github.com/ivarhak/openrocket-airbrake" target="_blank" rel="noopener" class="more">View on GitHub <span aria-hidden="true">↗</span><span class="sr-only">: OpenRocket Airbrake Simulation Plugin, opens in a new tab</span></a>
         </div>
         <div data-stagger="1" class="stagger card">
           <span class="tag soft">Software</span>
           <img class="media" src="assets/web/proj-nastet.webp" width="960" height="547" loading="lazy" decoding="async" alt="Nästet in its dark theme: a map of Stockholm with housing pins beside a list of rooms">
           <h3>Nästet.se</h3>
           <p>Student housing in Stockholm, Göteborg and Lund on one map, from SSSB, Bostadsförmedlingen, SBS Student, SGS and AF Bostäder. Pick your campus and filter by rent, queue days and how long the bike ride really is. Checks for new rooms every hour, and a Discord bot can ping you.</p>
-          <a href="https://nästet.se" target="_blank" rel="noopener" class="more">Visit nästet.se ↗</a>
+          <a href="https://nästet.se" target="_blank" rel="noopener" class="more">Visit nästet.se <span aria-hidden="true">↗</span><span class="sr-only">: Nästet.se, opens in a new tab</span></a>
         </div>
         <div data-stagger="1" class="stagger card">
           <span class="tag rocket">TARC</span>
@@ -411,7 +435,7 @@
         </div>
         <div data-stagger="1" class="stagger card">
           <span class="tag frc">FRC</span>
-          <img class="media" src="assets/web/proj-frc.webp" width="960" height="600" loading="lazy" decoding="async" alt="South Bay Robotics, Crescendo">
+          <img class="media" src="assets/web/proj-frc.webp" width="960" height="600" loading="lazy" decoding="async" alt="The South Bay Robotics robot from the 2024 Crescendo season">
           <h3>South Bay Robotics: “Crescendo”</h3>
           <p>Mechanical and design subdivision lead for FRC team South Bay Robotics during the 2024 “Crescendo” season.</p>
         </div>
@@ -420,21 +444,21 @@
           <img class="media" src="assets/web/proj-kicad-autoplacer.webp" width="960" height="460" loading="lazy" decoding="async" alt="KiCad Autoplacer constraint window beside a board in the PCB editor" style="object-position:right center">
           <h3>KiCad Autoplacer</h3>
           <p>Automatic component placement for KiCad 9/10. Set constraints in a window like which parts belong together, which must touch the board edge, and which must not move. It then places the board for you.</p>
-          <a href="https://github.com/ivarhak/Kicad-Autoplacer" target="_blank" rel="noopener" class="more">View on GitHub ↗</a>
+          <a href="https://github.com/ivarhak/Kicad-Autoplacer" target="_blank" rel="noopener" class="more">View on GitHub <span aria-hidden="true">↗</span><span class="sr-only">: KiCad Autoplacer, opens in a new tab</span></a>
         </div>
         <div data-stagger="1" class="stagger card">
           <span class="tag rocket">TARC</span>
           <img class="media" src="assets/web/proj-bmp581.webp" width="960" height="702" loading="lazy" decoding="async" alt="Compact BMP581 breakout board render">
           <h3>Compact BMP581 Breakout</h3>
           <p>Barebones altimetry board for our TARC rockets: two BMP581 pressure/temperature sensors on their own I2C addresses (0x47 &amp; 0x46), plus the supporting passives: four 100nF capacitors and two 4.7K resistors.</p>
-          <a href="https://github.com/ivarhak/compact-BMP581-Breakout" target="_blank" rel="noopener" class="more">View on GitHub ↗</a>
+          <a href="https://github.com/ivarhak/compact-BMP581-Breakout" target="_blank" rel="noopener" class="more">View on GitHub <span aria-hidden="true">↗</span><span class="sr-only">: Compact BMP581 Breakout, opens in a new tab</span></a>
         </div>
         <div data-stagger="1" class="stagger card">
           <span class="tag hw">Hardware</span>
           <img class="media" src="assets/web/proj-gpsbort.webp" width="960" height="570" loading="lazy" decoding="async" alt="GPSbort board render with two SMA connectors">
           <h3>GPSbort</h3>
           <p>A GPS and LoRa capable board powered by battery, communicates with help from&nbsp;external antennas</p>
-          <a href="https://github.com/ivarhak/GPSbort" target="_blank" rel="noopener" class="more">View on GitHub ↗</a>
+          <a href="https://github.com/ivarhak/GPSbort" target="_blank" rel="noopener" class="more">View on GitHub <span aria-hidden="true">↗</span><span class="sr-only">: GPSbort, opens in a new tab</span></a>
         </div>
         <div data-stagger="1" class="stagger card">
           <span class="tag hw">Hardware</span>
@@ -451,26 +475,28 @@
           <p>During my journey making my HPR L1 rocket Valkyrie 1 I experimented tons with PCB design, pictured is one of many boards. This one was the first one made with SMD components and mostly just created for learning purposes and fun. Valkyries real flight computer ran on an RPI 4b connected to peripherals via custom PCB.</p>
         </div>
       </div>
-      <div class="github"><a href="https://github.com/ivarhak" target="_blank" rel="noopener">More found on GitHub ↗</a></div>
+      <div class="github"><a href="https://github.com/ivarhak" target="_blank" rel="noopener">More found on GitHub <span aria-hidden="true">↗</span></a></div>
     </div>
-  </div>
+  </section>
 
-  <div id="contact" data-sec-contact="1" class="section">
+  <section id="contact" data-sec-contact="1" class="section" aria-labelledby="h-contact">
     <div data-reveal="1" class="reveal">
-      <h2 class="heading">Contact</h2>
+      <h2 class="heading" id="h-contact">Contact</h2>
       <div class="contact-line">I'm getting settled at college this year, but always feel free to reach out!</div>
       <div class="contact-links">
         <a href="mailto:ivarhak08@gmail.com">Email</a>
         <a href="https://www.linkedin.com/in/ivar-h%C3%A5kansson-250341270" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/ivarhak" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <div class="footer">
-        <div>© 2026 Ivar Håkansson</div>
-        <div>Earth, Sol, Milky Way Galaxy</div>
-        <div>+1 (669) 251-5996</div>
-      </div>
     </div>
-  </div>
+  </section>
+  </main>
+
+  <footer class="footer">
+    <div>© 2026 Ivar Håkansson</div>
+    <div>Earth, Sol, Milky Way Galaxy</div>
+    <div>+1 (669) 251-5996</div>
+  </footer>
 
 </div>
 
@@ -501,7 +527,7 @@ class Component extends DCLogic {
 
   reveal(sec) {
     const inner = sec.querySelector('[data-reveal]');
-    if (inner) { inner.style.opacity = '1'; inner.style.transform = 'translateY(0)'; inner.style.clipPath = 'inset(0% 0 0 0)'; }
+    if (inner) { inner.style.opacity = '1'; inner.style.transform = 'translateY(0)'; }
     sec.querySelectorAll('[data-stagger]').forEach((el, i) => {
       const delay = i * 70;
       el.style.transitionDelay = delay + 'ms';
@@ -529,15 +555,17 @@ class Component extends DCLogic {
     this.applyLogoSrcs();
     this._host = root ? root.getRootNode() : document;
 
-    // The theme toggle: Auto (daylight in Stockholm) → the other theme → the same one,
-    // fixed → Auto again. theme.js keeps the choice and sets data-theme.
+    // The theme toggle: every click flips what you see, landing back on Auto whenever
+    // the flip matches daylight in Stockholm. theme.js keeps the choice and sets data-theme.
     const tt = this.q('[data-theme-toggle]');
     if (tt && window.theme) {
       const label = tt.querySelector('[data-theme-label]');
       const show = () => {
-        const m = window.theme.mode;
-        if (label) label.textContent = { auto: 'Auto', light: 'Light', dark: 'Dark' }[m];
-        tt.title = m === 'auto' ? 'Follows daylight in Stockholm. Click to pick a theme.' : 'Click to change the theme.';
+        const m = window.theme.mode, word = { auto: 'Auto', light: 'Light', dark: 'Dark' }[m];
+        const next = window.theme.resolve() === 'light' ? 'dark' : 'light';
+        if (label) label.textContent = word;
+        const says = (m === 'auto' ? 'Auto theme, follows daylight in Stockholm.' : word + ' theme.') + ' Click for ' + next + '.';
+        tt.title = says; tt.setAttribute('aria-label', says);
       };
       this._toggleTheme = () => { window.theme.cycle(); show(); };
       tt.addEventListener('click', this._toggleTheme);
@@ -575,37 +603,17 @@ class Component extends DCLogic {
       vids.forEach(v => this._vidIo.observe(v));
     }
 
-    const cursor = this.q('[data-cursor]');
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && root && cursor) {
-      root.style.cursor = 'none';
-      const ring = this.q('[data-cursor-ring]');
-      this._move = (e) => { cursor.style.opacity = '1'; cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; };
-      this._over = (e) => {
-        const on = !!(e.target.closest && e.target.closest('a,button,input,textarea'));
-        cursor.style.width = on ? '46px' : '22px';
-        cursor.style.height = on ? '46px' : '22px';
-        cursor.style.marginLeft = on ? '-23px' : '-11px';
-        cursor.style.marginTop = on ? '-23px' : '-11px';
-        cursor.style.transform = on ? 'rotate(45deg)' : 'rotate(0deg)';
-        if (ring) ring.style.borderRadius = on ? '23px' : '0';
-      };
-      window.addEventListener('mousemove', this._move);
-      window.addEventListener('mouseover', this._over);
-    }
-
-    const scroller = root && root.closest ? (root.closest('[data-scroll-container]') || null) : null;
-    this._scroll = () => {
-      const doc = document.documentElement;
-      const y = scroller ? scroller.scrollTop : (window.scrollY || doc.scrollTop);
-      const max = (scroller ? scroller.scrollHeight - scroller.clientHeight : doc.scrollHeight - window.innerHeight);
-      const label = Math.round((max > 0 ? Math.max(0, Math.min(1, y / max)) : 0) * 100);
-      const nav = this.q('[data-nav]'), rl = this.q('[data-ruler-label]'), rd = this.q('[data-ruler-dot]');
-      if (nav) nav.classList.toggle('scrolled', y > 40);
-      if (rl) rl.textContent = `SCROLL ${label}%`;
-      if (rd) rd.style.top = label + '%';
-    };
-    window.addEventListener('scroll', this._scroll, true);
+    const nav = this.q('[data-nav]');
+    this._scroll = () => { if (nav) nav.classList.toggle('scrolled', window.scrollY > 40); };
+    window.addEventListener('scroll', this._scroll, { passive: true });
     this._scroll();
+
+    // Anchors land below the sticky header, whatever height it wraps to.
+    const head = this.q('[data-head]');
+    if (head && window.ResizeObserver) {
+      this._headRo = new ResizeObserver(() => document.documentElement.style.setProperty('--head-h', head.offsetHeight + 'px'));
+      this._headRo.observe(head);
+    }
 
     const secs = this.qa('[data-sec-about],[data-sec-exp],[data-sec-work],[data-sec-contact]');
     if (!secs.length) { this.revealAll(); return; }
@@ -621,9 +629,8 @@ class Component extends DCLogic {
 
   componentWillUnmount() {
     clearTimeout(this._failOpen);
-    window.removeEventListener('scroll', this._scroll, true);
-    if (this._move) window.removeEventListener('mousemove', this._move);
-    if (this._over) window.removeEventListener('mouseover', this._over);
+    window.removeEventListener('scroll', this._scroll);
+    if (this._headRo) this._headRo.disconnect();
     if (this._io) this._io.disconnect();
     if (this._vidIo) this._vidIo.disconnect();
   }
