@@ -24,7 +24,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ivar Håkansson","url":"https://ivarh.se/","jobTitle":"Mechanical and aerospace engineer","image":"https://ivarh.se/assets/web/profile-photo.webp","sameAs":["https://github.com/ivarhak","https://www.linkedin.com/in/ivar-h%C3%A5kansson-250341270"]}</script>
 <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Light or dark by daylight in Stockholm, set before the first paint. -->
+<!-- Light or dark by daylight where the visitor is, set before the first paint. -->
 <script src="./theme.js"></script>
 <!-- React from this site: support.js skips its CDN copy when React is already here,
      so the page doesn't depend on unpkg being up (same files, same SRI hashes). -->
@@ -238,7 +238,20 @@
   :root[data-theme="light"] .logo-ink{ filter:brightness(0) opacity(0.8); }
 
   /* Work: paper notes on a board */
-  .cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:30px 26px; margin-top:44px; }
+  /* At most three columns (each at least a third of the row), so the two wide
+     cards and the eight others always fill whole rows. */
+  .cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,max(320px,calc((100% - 52px) / 3))),1fr));
+    gap:30px 26px; margin-top:44px; container-type:inline-size; }
+  /* The lead projects take two columns, picture beside words, once there are three. */
+  @container (min-width:1012px){
+    .card.feature{ grid-column:span 2; display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); column-gap:28px;
+      grid-template-rows:1fr auto auto auto auto 1fr; grid-template-areas:"m ." "m t" "m h" "m p" "m a" "m ."; }
+    .card.feature > .media{ grid-area:m; margin-top:0; height:100%; min-height:260px; aspect-ratio:auto; }
+    .card.feature > .tag{ grid-area:t; }
+    .card.feature > h3{ grid-area:h; font-size:26px; }
+    .card.feature > p{ grid-area:p; font-size:16px; }
+    .card.feature > .more{ grid-area:a; justify-self:start; }
+  }
   .card{ position:relative; background:var(--card); padding:20px 20px 22px; border-radius:var(--wobbly);
     box-shadow:0 1px 1px var(--shadow), 2px 7px 14px -6px var(--shadow); }
   .card:hover{ box-shadow:0 1px 1px var(--shadow), 3px 12px 22px -8px var(--shadow); animation:sway 1.4s ease-in-out; }
@@ -400,18 +413,11 @@
     <div data-reveal="1" class="reveal">
       <h2 class="heading" id="h-work">Selected work</h2>
       <div class="cards">
-        <div data-stagger="1" class="stagger card">
-          <span class="tag sim">Simulation</span>
-          <video data-autoplay-video="1" class="media" aria-label="Simulated airflow and wake behind a profile in the 2D wind tunnel" src="assets/web/wind-tunnel-clip.mp4" poster="assets/web/wind-tunnel-frame.webp" loop="1" muted="1" defaultMuted="1" playsInline="1" preload="none"></video>
-          <h3>Local-run 2D wind tunnel simulator</h3>
-          <p>Built after finding available fluid-sim tools either paywalled or overkill. A from-scratch 2D flow solver visualizing wake separation and airflow over arbitrary profiles at low Reynolds numbers.</p>
-          <a href="https://github.com/ivarhak/simple2Dwindtunnel" target="_blank" rel="noopener" class="more">View on GitHub <span aria-hidden="true">↗</span><span class="sr-only">: Local-run 2D wind tunnel simulator, opens in a new tab</span></a>
-        </div>
-        <div data-stagger="1" class="stagger card">
-          <span class="tag rocket">Rocketry</span>
-          <video data-autoplay-video="1" class="media" aria-label="Animation of Valkyrie separating and deploying its recovery" src="assets/web/valkyrie-deploy.mp4" poster="assets/web/valkyrie-deploy-poster.webp" loop="1" muted="1" defaultMuted="1" playsInline="1" preload="none"></video>
-          <h3>The Valkyrie project</h3>
-          <p>A series of high-power rocket projects intended to help me learn the ins and outs of rocket design, manufacturing, and PCB design from the ground up.</p>
+        <div data-stagger="1" class="stagger card feature">
+          <span class="tag rocket">TARC</span>
+          <video data-autoplay-video="1" class="media" aria-label="Onboard camera looking down as the TARC rocket climbs away from the field" src="assets/web/tarc-launch.mp4" poster="assets/web/proj-tarc.webp" loop="1" muted="1" defaultMuted="1" playsInline="1" preload="none"></video>
+          <h3>TARC guidance transition</h3>
+          <p>4 years of leadership in one of the nation's most ambitious high school rocketry teams, with custom PCBs, functional airbrakes, and dead accurate software to drive it.</p>
         </div>
         <div data-stagger="1" class="stagger card">
           <span class="tag soft">Software</span>
@@ -420,31 +426,11 @@
           <p>OpenRocket plugin modeling deployable airbrakes for closed-loop apogee control on TARC competition rockets.</p>
           <a href="https://github.com/ivarhak/openrocket-airbrake" target="_blank" rel="noopener" class="more">View on GitHub <span aria-hidden="true">↗</span><span class="sr-only">: OpenRocket airbrake simulation plugin, opens in a new tab</span></a>
         </div>
-        <div data-stagger="1" class="stagger card">
-          <span class="tag soft">Software</span>
-          <img class="media" src="assets/web/proj-nastet.webp" width="960" height="547" loading="lazy" decoding="async" alt="Nästet in its dark theme: a map of Stockholm with housing pins beside a list of rooms">
-          <h3>Nästet.se</h3>
-          <p>Student housing in Stockholm, Göteborg and Lund on one map, from SSSB, Bostadsförmedlingen, SBS Student, SGS and AF Bostäder. Pick your campus and filter by rent, queue days and how long the bike ride really is. Checks for new rooms every hour, and a Discord bot can ping you.</p>
-          <a href="https://nästet.se" target="_blank" rel="noopener" class="more">Visit nästet.se <span aria-hidden="true">↗</span><span class="sr-only">: Nästet.se, opens in a new tab</span></a>
-        </div>
-        <div data-stagger="1" class="stagger card">
-          <span class="tag rocket">TARC</span>
-          <video data-autoplay-video="1" class="media" aria-label="Onboard camera looking down as the TARC rocket climbs away from the field" src="assets/web/tarc-launch.mp4" poster="assets/web/proj-tarc.webp" loop="1" muted="1" defaultMuted="1" playsInline="1" preload="none"></video>
-          <h3>TARC guidance transition</h3>
-          <p>4 years of leadership in one of the nation's most ambitious high school rocketry teams, with custom PCBs, functional airbrakes, and dead accurate software to drive it.</p>
-        </div>
-        <div data-stagger="1" class="stagger card">
-          <span class="tag frc">FRC</span>
-          <img class="media" src="assets/web/proj-frc.webp" width="960" height="600" loading="lazy" decoding="async" alt="The South Bay Robotics robot from the 2024 Crescendo season">
-          <h3>South Bay Robotics: “Crescendo”</h3>
-          <p>Mechanical and design subdivision lead for FRC team South Bay Robotics during the 2024 “Crescendo” season.</p>
-        </div>
-        <div data-stagger="1" class="stagger card">
-          <span class="tag soft">Software</span>
-          <img class="media" src="assets/web/proj-kicad-autoplacer.webp" width="960" height="460" loading="lazy" decoding="async" alt="KiCad Autoplacer constraint window beside a board in the PCB editor" style="object-position:right center">
-          <h3>KiCad Autoplacer</h3>
-          <p>Automatic component placement for KiCad 9/10. Set constraints in a window like which parts belong together, which must touch the board edge, and which must not move. It then places the board for you.</p>
-          <a href="https://github.com/ivarhak/Kicad-Autoplacer" target="_blank" rel="noopener" class="more">View on GitHub <span aria-hidden="true">↗</span><span class="sr-only">: KiCad Autoplacer, opens in a new tab</span></a>
+        <div data-stagger="1" class="stagger card feature">
+          <span class="tag rocket">Rocketry</span>
+          <video data-autoplay-video="1" class="media" aria-label="Animation of Valkyrie separating and deploying its recovery" src="assets/web/valkyrie-deploy.mp4" poster="assets/web/valkyrie-deploy-poster.webp" loop="1" muted="1" defaultMuted="1" playsInline="1" preload="none"></video>
+          <h3>The Valkyrie project</h3>
+          <p>A series of high-power rocket projects intended to help me learn the ins and outs of rocket design, manufacturing, and PCB design from the ground up.</p>
         </div>
         <div data-stagger="1" class="stagger card">
           <span class="tag rocket">TARC</span>
@@ -454,11 +440,38 @@
           <a href="https://github.com/ivarhak/compact-BMP581-Breakout" target="_blank" rel="noopener" class="more">View on GitHub <span aria-hidden="true">↗</span><span class="sr-only">: Compact BMP581 breakout, opens in a new tab</span></a>
         </div>
         <div data-stagger="1" class="stagger card">
+          <span class="tag soft">Software</span>
+          <img class="media" src="assets/web/proj-kicad-autoplacer.webp" width="960" height="460" loading="lazy" decoding="async" alt="KiCad Autoplacer constraint window beside a board in the PCB editor" style="object-position:right center">
+          <h3>KiCad Autoplacer</h3>
+          <p>Automatic component placement for KiCad 9/10. Set constraints in a window like which parts belong together, which must touch the board edge, and which must not move. It then places the board for you.</p>
+          <a href="https://github.com/ivarhak/Kicad-Autoplacer" target="_blank" rel="noopener" class="more">View on GitHub <span aria-hidden="true">↗</span><span class="sr-only">: KiCad Autoplacer, opens in a new tab</span></a>
+        </div>
+        <div data-stagger="1" class="stagger card">
+          <span class="tag soft">Software</span>
+          <img class="media" src="assets/web/proj-nastet.webp" width="960" height="547" loading="lazy" decoding="async" alt="Nästet in its dark theme: a map of Stockholm with housing pins beside a list of rooms">
+          <h3>Nästet.se</h3>
+          <p>Student housing in Stockholm, Göteborg and Lund on one map, from SSSB, Bostadsförmedlingen, SBS Student, SGS and AF Bostäder. Pick your campus and filter by rent, queue days and how long the bike ride really is. Checks for new rooms every hour, and a Discord bot can ping you.</p>
+          <a href="https://nästet.se" target="_blank" rel="noopener" class="more">Visit nästet.se <span aria-hidden="true">↗</span><span class="sr-only">: Nästet.se, opens in a new tab</span></a>
+        </div>
+        <div data-stagger="1" class="stagger card">
+          <span class="tag sim">Simulation</span>
+          <video data-autoplay-video="1" class="media" aria-label="Simulated airflow and wake behind a profile in the 2D wind tunnel" src="assets/web/wind-tunnel-clip.mp4" poster="assets/web/wind-tunnel-frame.webp" loop="1" muted="1" defaultMuted="1" playsInline="1" preload="none"></video>
+          <h3>Local-run 2D wind tunnel simulator</h3>
+          <p>Built after finding available fluid-sim tools either paywalled or overkill. A from-scratch 2D flow solver visualizing wake separation and airflow over arbitrary profiles at low Reynolds numbers.</p>
+          <a href="https://github.com/ivarhak/simple2Dwindtunnel" target="_blank" rel="noopener" class="more">View on GitHub <span aria-hidden="true">↗</span><span class="sr-only">: Local-run 2D wind tunnel simulator, opens in a new tab</span></a>
+        </div>
+        <div data-stagger="1" class="stagger card">
           <span class="tag hw">Hardware</span>
           <img class="media" src="assets/web/proj-gpsbort.webp" width="960" height="570" loading="lazy" decoding="async" alt="GPSbort board render with two SMA connectors">
           <h3>GPSbort</h3>
           <p>A GPS and LoRa capable board powered by battery, communicates with help from&nbsp;external antennas.</p>
           <a href="https://github.com/ivarhak/GPSbort" target="_blank" rel="noopener" class="more">View on GitHub <span aria-hidden="true">↗</span><span class="sr-only">: GPSbort, opens in a new tab</span></a>
+        </div>
+        <div data-stagger="1" class="stagger card">
+          <span class="tag frc">FRC</span>
+          <img class="media" src="assets/web/proj-frc.webp" width="960" height="600" loading="lazy" decoding="async" alt="The South Bay Robotics robot from the 2024 Crescendo season">
+          <h3>South Bay Robotics: “Crescendo”</h3>
+          <p>Mechanical and design subdivision lead for FRC team South Bay Robotics during the 2024 “Crescendo” season.</p>
         </div>
         <div data-stagger="1" class="stagger card">
           <span class="tag hw">Hardware</span>
@@ -484,7 +497,7 @@
       <h2 class="heading" id="h-contact">Contact</h2>
       <div class="contact-line">I'm getting settled at college this year, but always feel free to reach out!</div>
       <div class="contact-links">
-        <a href="mailto:ivarhak08@gmail.com">Email</a>
+        <a href="mailto:ivarhak08@gmail.com">ivarhak08@gmail.com</a>
         <a href="https://www.linkedin.com/in/ivar-h%C3%A5kansson-250341270" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/ivarhak" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -495,7 +508,7 @@
   <footer class="footer">
     <div>© 2026 Ivar Håkansson</div>
     <div>Earth, Sol, Milky Way Galaxy</div>
-    <div>+1 (669) 251-5996</div>
+    <div><a href="mailto:ivarhak08@gmail.com">ivarhak08@gmail.com</a></div>
   </footer>
 
 </div>
@@ -556,7 +569,7 @@ class Component extends DCLogic {
     this._host = root ? root.getRootNode() : document;
 
     // The theme toggle: every click flips what you see, landing back on Auto whenever
-    // the flip matches daylight in Stockholm. theme.js keeps the choice and sets data-theme.
+    // the flip matches daylight where the visitor is. theme.js keeps the choice and sets data-theme.
     const tt = this.q('[data-theme-toggle]');
     if (tt && window.theme) {
       const label = tt.querySelector('[data-theme-label]');
@@ -564,7 +577,7 @@ class Component extends DCLogic {
         const m = window.theme.mode, word = { auto: 'Auto', light: 'Light', dark: 'Dark' }[m];
         const next = window.theme.resolve() === 'light' ? 'dark' : 'light';
         if (label) label.textContent = word;
-        const says = (m === 'auto' ? 'Auto theme, follows daylight in Stockholm.' : word + ' theme.') + ' Click for ' + next + '.';
+        const says = (m === 'auto' ? 'Auto theme, follows daylight where you are.' : word + ' theme.') + ' Click for ' + next + '.';
         tt.title = says; tt.setAttribute('aria-label', says);
       };
       this._toggleTheme = () => { window.theme.cycle(); show(); };
