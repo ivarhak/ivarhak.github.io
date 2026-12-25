@@ -52,6 +52,7 @@
   a{ color:inherit; text-decoration:none; }
   :focus-visible{ outline:2px solid var(--leaf); outline-offset:3px; border-radius:4px; }
   img, video{ display:block; max-width:100%; }
+  img:not([data-logo-src]){ height:auto; } /* width/height attributes only reserve space; CSS decides the shape */
 
   @keyframes fadeUp{ from{ opacity:0; transform:translateY(20px); } to{ opacity:1; transform:translateY(0); } }
   @keyframes sway{ 0%,100%{ rotate:0deg; } 30%{ rotate:-1.6deg; } 65%{ rotate:1.1deg; } }
@@ -259,7 +260,7 @@
       </div>
     </div>
     <div class="photo">
-      <div class="frame"><img src="assets/profile-photo.jpg" alt="Ivar Håkansson"></div>
+      <div class="frame"><img src="assets/web/profile-photo.webp" width="900" height="675" alt="Ivar Håkansson"></div>
     </div>
   </div>
 
@@ -274,11 +275,11 @@
         </p>
         <div class="snaps">
           <figure class="snap">
-            <img src="assets/tarc-river.jpg" alt="TARC rocket recovered from a river after a lawn dart">
+            <img src="assets/web/tarc-river.webp" width="800" height="600" loading="lazy" decoding="async" alt="TARC rocket recovered from a river after a lawn dart">
             <figcaption>a meter off from catastrophe</figcaption>
           </figure>
           <figure class="snap">
-            <img src="assets/valkyrie-build.jpg" alt="Valkyrie 1 assembled in the workshop">
+            <img src="assets/web/valkyrie-build.webp" width="800" height="600" loading="lazy" decoding="async" alt="Valkyrie 1 assembled in the workshop">
             <figcaption>Valkyrie 1, HPR capable of 2 km+</figcaption>
           </figure>
         </div>
@@ -297,7 +298,7 @@
   </div>
 
   <div class="banner">
-    <img src="assets/photon-exploded.png" alt="Photon exploded assembly view">
+    <img src="assets/web/photon-exploded.webp" width="2400" height="1268" loading="lazy" decoding="async" alt="Photon exploded assembly view">
     <div class="caption">Photon, exploded assembly view (senior year TARC rocket)</div>
   </div>
 
@@ -330,73 +331,73 @@
       <div class="cards">
         <div data-stagger="1" class="stagger card">
           <span class="tag sim">Simulation</span>
-          <video data-autoplay-video="1" class="media" src="https://ivarhak.github.io/assets/wind-tunnel-clip.webm" poster="assets/wind-tunnel-frame.png" loop="1" muted="1" defaultMuted="1" playsInline="1" preload="metadata"></video>
+          <video data-autoplay-video="1" class="media" src="assets/web/wind-tunnel-clip.mp4" poster="assets/web/wind-tunnel-frame.webp" loop="1" muted="1" defaultMuted="1" playsInline="1" preload="metadata"></video>
           <h3>Local Run 2D Wind Tunnel Simulator</h3>
           <p>Built after finding available fluid-sim tools either paywalled or overkill. A from-scratch 2D flow solver visualizing wake separation and airflow over arbitrary profiles at low Reynolds number flow.</p>
           <a href="https://github.com/ivarhak/simple2Dwindtunnel" target="_blank" rel="noopener" class="more">View on GitHub ↗</a>
         </div>
         <div data-stagger="1" class="stagger card">
           <span class="tag rocket">Rocketry</span>
-          <video data-autoplay-video="1" class="media" src="https://ivarhak.github.io/assets/valkyrie-deploy.mp4" loop="1" muted="1" defaultMuted="1" playsInline="1" preload="metadata"></video>
+          <video data-autoplay-video="1" class="media" src="assets/web/valkyrie-deploy.mp4" poster="assets/web/valkyrie-deploy-poster.webp" loop="1" muted="1" defaultMuted="1" playsInline="1" preload="metadata"></video>
           <h3>The Valkyrie Project</h3>
           <p>High-power rocket based project series intended to help me learn the ins and outs of rocket design, manufacturing, and PCB design from the ground up.</p>
         </div>
         <div data-stagger="1" class="stagger card">
           <span class="tag soft">Software</span>
-          <img class="media" src="assets/proj-plugin.png" alt="OpenRocket Airbrake Simulation Plugin">
+          <img class="media" src="assets/web/proj-plugin.webp" width="960" height="600" loading="lazy" decoding="async" alt="OpenRocket Airbrake Simulation Plugin">
           <h3>OpenRocket Airbrake Simulation Plugin</h3>
           <p>OpenRocket plugin modeling deployable airbrakes for closed-loop apogee control on TARC competition rockets.</p>
           <a href="https://github.com/ivarhak/openrocket-airbrake" target="_blank" rel="noopener" class="more">View on GitHub ↗</a>
         </div>
         <div data-stagger="1" class="stagger card">
           <span class="tag soft">Software</span>
-          <img class="media" src="assets/proj-nastet.jpg" alt="Nästet.se">
+          <img class="media" src="assets/web/proj-nastet.webp" width="960" height="547" loading="lazy" decoding="async" alt="Nästet.se">
           <h3>Nästet.se</h3>
           <p>Student housing from SSSB and Bostadsförmedlingen on one map. Pick your campus and filter by rent, queue days, and how long the bike ride actually is. Updates every two hours. Göteborg and Lund are in the works.</p>
           <a href="https://nästet.se" target="_blank" rel="noopener" class="more">Visit nästet.se ↗</a>
         </div>
         <div data-stagger="1" class="stagger card">
           <span class="tag rocket">TARC</span>
-          <video data-autoplay-video="1" class="media" src="assets/tarc-launch.mp4" poster="assets/proj-tarc.jpg" loop="1" muted="1" defaultMuted="1" playsInline="1" preload="metadata"></video>
+          <video data-autoplay-video="1" class="media" src="assets/web/tarc-launch.mp4" poster="assets/web/proj-tarc.webp" loop="1" muted="1" defaultMuted="1" playsInline="1" preload="metadata"></video>
           <h3>TARC Guidance Transition</h3>
           <p>4 years of leadership in one of the nation's most ambitious high school rocketry teams, with custom PCBs, functional Airbrakes, and dead accurate software to drive it.</p>
         </div>
         <div data-stagger="1" class="stagger card">
           <span class="tag frc">FRC</span>
-          <img class="media" src="assets/proj-frc.jpg" alt="South Bay Robotics, Crescendo">
+          <img class="media" src="assets/web/proj-frc.webp" width="960" height="600" loading="lazy" decoding="async" alt="South Bay Robotics, Crescendo">
           <h3>South Bay Robotics: “Crescendo”</h3>
           <p>Mechanical and design subdivision lead for FRC team South Bay Robotics during the 2024 “Crescendo” season.</p>
         </div>
         <div data-stagger="1" class="stagger card">
           <span class="tag soft">Software</span>
-          <img class="media" src="assets/proj-kicad-autoplacer.png" alt="KiCad Autoplacer constraint window beside a board in the PCB editor" style="object-position:right center">
+          <img class="media" src="assets/web/proj-kicad-autoplacer.webp" width="960" height="460" loading="lazy" decoding="async" alt="KiCad Autoplacer constraint window beside a board in the PCB editor" style="object-position:right center">
           <h3>KiCad Autoplacer</h3>
           <p>Automatic component placement for KiCad 9/10. Set constraints in a window like which parts belong together, which must touch the board edge, and which must not move. It then places the board for you.</p>
           <a href="https://github.com/ivarhak/Kicad-Autoplacer" target="_blank" rel="noopener" class="more">View on GitHub ↗</a>
         </div>
         <div data-stagger="1" class="stagger card">
           <span class="tag rocket">TARC</span>
-          <img class="media" src="assets/proj-bmp581.png" alt="Compact BMP581 breakout board render">
+          <img class="media" src="assets/web/proj-bmp581.webp" width="960" height="702" loading="lazy" decoding="async" alt="Compact BMP581 breakout board render">
           <h3>Compact BMP581 Breakout</h3>
           <p>Barebones altimetry board for our TARC rockets: two BMP581 pressure/temperature sensors on their own I2C addresses (0x47 &amp; 0x46), plus the supporting passives: four 100nF capacitors and two 4.7K resistors.</p>
           <a href="https://github.com/ivarhak/compact-BMP581-Breakout" target="_blank" rel="noopener" class="more">View on GitHub ↗</a>
         </div>
         <div data-stagger="1" class="stagger card">
           <span class="tag hw">Hardware</span>
-          <img class="media" src="assets/proj-gpsbort.png" alt="GPSbort board render with two SMA connectors">
+          <img class="media" src="assets/web/proj-gpsbort.webp" width="960" height="570" loading="lazy" decoding="async" alt="GPSbort board render with two SMA connectors">
           <h3>GPSbort</h3>
           <p>A GPS and LoRa capable board powered by battery, communicates with help from&nbsp;external antennas</p>
           <a href="https://github.com/ivarhak/GPSbort" target="_blank" rel="noopener" class="more">View on GitHub ↗</a>
         </div>
         <div data-stagger="1" class="stagger card">
           <span class="tag hw">Hardware</span>
-          <img class="media" src="assets/proj-pc-build.png" alt="PC build in progress: case, motherboards and parts laid out on the floor">
+          <img class="media" src="assets/web/proj-pc-build.webp" width="960" height="720" loading="lazy" decoding="async" alt="PC build in progress: case, motherboards and parts laid out on the floor">
           <h3>Personal Computer</h3>
           <p>PC build that started 2019 and has received upgrades through the years, a PC of Theseus so to say</p>
         </div>
       </div>
       <div class="pinned">
-        <img src="assets/valkyrie-avionics-pcb.png" alt="Valkyrie Avionics flight computer PCB render">
+        <img src="assets/web/valkyrie-avionics-pcb.webp" width="1100" height="633" loading="lazy" decoding="async" alt="Valkyrie Avionics flight computer PCB render">
         <div class="text">
           <span class="note" style="font-size:21px">Valkyrie avionics</span>
           <h3>Flight computers, designed from scratch</h3>
@@ -439,13 +440,13 @@ class Component extends DCLogic {
         "Rocketry (TARC/HPR)"],
       timeline: [ // logoH: badge marks read smaller than wordmarks at the same height
 
-        { period: "2026", role: "Production & Shipping Associate", org: "FruityChutes", logo: "assets/fruity-chutes-logo.png", logoH: 47, logoClass: "logo-ink",
+        { period: "2026", role: "Production & Shipping Associate", org: "FruityChutes", logo: "assets/web/fruity-chutes-logo.webp", logoH: 47, logoClass: "logo-ink",
           note: "Assembled parachutes and parachute launcher systems and performed quality assurance on a wide variety of products." },
-        { period: "Jun 2025 – Jun 2026", role: "Club President", org: "Aviation & Rocketry Club, Cupertino HS", logo: "assets/arc-logo.png", logoH: 58, logoClass: "",
+        { period: "Jun 2025 – Jun 2026", role: "Club President", org: "Aviation & Rocketry Club, Cupertino HS", logo: "assets/web/arc-logo.webp", logoH: 58, logoClass: "",
           note: "4 years of leading one of America's most ambitious high school rocketry teams as well as handling general club duties for aviation enthusiasts at Cupertino High School." },
-        { period: "Sep 2023 – Sep 2024", role: "Mechanical & Design Lead", org: "South Bay Robotics (FRC)", logo: "assets/sbr-logo.png", logoH: 47, logoClass: "logo-ink",
+        { period: "Sep 2023 – Sep 2024", role: "Mechanical & Design Lead", org: "South Bay Robotics (FRC)", logo: "assets/web/sbr-logo.webp", logoH: 47, logoClass: "logo-ink",
           note: "Led both design and mechanical subdivisions for the 2024 season of FRC: Crescendo." },
-        { period: "2022 – 2026", role: "TARC Team Captain", org: "Cupertino High School", logo: "assets/tarc-logo.png", logoH: 47, logoClass: "",
+        { period: "2022 – 2026", role: "TARC Team Captain", org: "Cupertino High School", logo: "assets/web/tarc-logo.webp", logoH: 47, logoClass: "",
           note: "Guiding my team's transition into actively controlled rocketry, a journey filled with much challenge but an uncomparable amount of satisfaction." },
       ],
     };
