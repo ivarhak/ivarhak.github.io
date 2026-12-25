@@ -19,7 +19,13 @@
   let mode = 'auto';
   try { const v = localStorage.getItem(KEY); if (v === 'light' || v === 'dark' || v === 'auto') mode = v; } catch (e) { /* private window */ }
   const resolve = () => (mode === 'auto' ? (daylight() ? 'light' : 'dark') : mode);
-  const apply = () => { const root = document.documentElement; root.dataset.theme = resolve(); root.dataset.themeMode = mode; };
+  const apply = () => {
+    const root = document.documentElement, t = resolve();
+    root.dataset.theme = t; root.dataset.themeMode = mode;
+    // Phones tint the address bar with this; keep it the colour of the paper.
+    const bar = document.querySelector('meta[name="theme-color"]');
+    if (bar) bar.content = t === 'light' ? '#F4EFE3' : '#151C15';
+  };
   apply();
 
   window.theme = {
